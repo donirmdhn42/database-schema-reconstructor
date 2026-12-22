@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Test
+        run: pytest
+
+      - name: Validate Agent Skill frontmatter
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import sys
+
+          skill_dir = "skills/database-schema-reconstructor"
+          path = os.path.join(skill_dir, "SKILL.md")
+          text = open(path, encoding="utf-8").read()
+          match = re.match(r"^---\n(.*?)\n---\n", text, flags=re.S)
+          if not match:
+              sys.exit("FAIL: SKILL.md has no YAML frontmatter block")
+          fields = {}
+          for line in match.group(1).splitlines():
+              field = re.match(r"^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$", line)
+              if field:
+                  fields[field.group(1)] = field.group(2).strip().strip("'\"")
+          name = fields.get("name", "")
+          description = fields.get("description", "")
+          problems = []
+          if not name:
+              problems.append("frontmatter missing 'name'")
+          else:
+              if len(name) > 64:
+                  problems.append(f"name is {len(name)} chars, max 64")
+              if not re.fullmatch(r"[a-z0-9-]+", name):
+                  problems.append("name must be lowercase letters, numbers, hyphens")
+              if name.startswith("-") or name.endswith("-") or "--" in name:
+                  problems.append("name must not start/end with hyphen or contain '--'")
+              if name != os.path.basename(skill_dir):
+                  problems.append("name does not match directory name")
+          if not description:
+              problems.append("frontmatter missing 'description'")
+          elif len(description) > 1024:
+              problems.append(f"description is {len(description)} chars, max 1024")
+          if problems:
+              sys.exit("FAIL: " + "; ".join(problems))
+          print(f"OK: {name} (description {len(description)} chars)")
+          PY
+          python skills/database-schema-reconstructor/scripts/validate_skill.py
+
+      - name: Build distributions
+        run: python -m build
