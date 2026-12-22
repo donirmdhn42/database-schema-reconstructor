@@ -1,0 +1,104 @@
+erDiagram
+    addresses {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED user_id FK "Owner of this address"
+        VARCHAR_50 label "home, office, or other label"
+        VARCHAR_255 street
+        VARCHAR_100 city
+        VARCHAR_100 province
+        VARCHAR_20 postal_code
+        CHAR_2 country_code "ISO 3166-1 alpha-2"
+        TINYINT_1 is_default
+        TIMESTAMP created_at
+    }
+    categories {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED parent_id FK "Parent category; NULL for top-level"
+        VARCHAR_100 name
+        VARCHAR_120 slug UK
+        TEXT description
+        INT sort_order
+        TIMESTAMP created_at
+    }
+    order_items {
+        BIGINT_UNSIGNED order_id PK,FK "FK to orders.id; part of composite PK"
+        BIGINT_UNSIGNED product_id PK,FK "FK to products.id; part of composite PK"
+        INT quantity
+        BIGINT unit_price_cents "Price snapshot at purchase time"
+        BIGINT discount_cents
+    }
+    orders {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED user_id FK "Customer who placed the order"
+        BIGINT_UNSIGNED shipping_address_id FK
+        ENUM__PENDING____PAID____SHIPPED____DELIVERED____CANCELLED____REFUNDED status
+        BIGINT subtotal_cents
+        BIGINT shipping_cents
+        BIGINT tax_cents
+        BIGINT total_cents "subtotal + shipping + tax"
+        CHAR_3 currency
+        TIMESTAMP placed_at
+        TIMESTAMP updated_at
+    }
+    payments {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED order_id FK
+        VARCHAR_50 provider UK "e.g. manual, stripe, midtrans (fictional usage)"
+        VARCHAR_128 provider_reference UK "External transaction reference"
+        BIGINT amount_cents
+        CHAR_3 currency
+        ENUM__INITIATED____AUTHORIZED____CAPTURED____FAILED____REFUNDED status
+        TIMESTAMP paid_at
+        TIMESTAMP created_at
+    }
+    product_categories {
+        BIGINT_UNSIGNED product_id PK,FK "FK to products.id"
+        BIGINT_UNSIGNED category_id PK,FK "FK to categories.id"
+        TIMESTAMP assigned_at
+    }
+    products {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_64 sku UK "Stock keeping unit, unique per product"
+        VARCHAR_255 name
+        TEXT description
+        BIGINT price_cents "Unit price in minor currency units"
+        CHAR_3 currency "ISO 4217 currency code"
+        INT stock_quantity
+        TINYINT_1 is_published
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    reviews {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED product_id FK,UK
+        BIGINT_UNSIGNED user_id FK,UK
+        BIGINT_UNSIGNED order_id FK "Verified purchase order, if any"
+        TINYINT_UNSIGNED rating "1 to 5 stars"
+        VARCHAR_150 title
+        TEXT body
+        TINYINT_1 is_approved
+        TIMESTAMP created_at
+    }
+    users {
+        BIGINT_UNSIGNED id PK "Surrogate primary key"
+        VARCHAR_255 email UK "Unique login email address"
+        VARCHAR_255 password_hash "Argon2id password hash"
+        VARCHAR_100 first_name
+        VARCHAR_100 last_name
+        VARCHAR_32 phone "E.164 phone number, optional"
+        TINYINT_1 is_active "1 = active, 0 = deactivated"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    users ||--|{ addresses : "fk_addresses_user"
+    categories ||--o{ categories : "fk_categories_parent"
+    orders ||--|{ order_items : "fk_order_items_order"
+    products ||--|{ order_items : "fk_order_items_product"
+    addresses ||--o{ orders : "fk_orders_shipping_address"
+    users ||--|{ orders : "fk_orders_user"
+    orders ||--|{ payments : "fk_payments_order"
+    categories ||--|{ product_categories : "fk_product_categories_category"
+    products ||--|{ product_categories : "fk_product_categories_product"
+    orders ||--o{ reviews : "fk_reviews_order"
+    products ||--|{ reviews : "fk_reviews_product"
+    users ||--|{ reviews : "fk_reviews_user"

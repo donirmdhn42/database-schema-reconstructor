@@ -1,0 +1,2250 @@
+{
+  "name": null,
+  "dialect": "mysql",
+  "source_files": [
+    "examples/ecommerce/schema.sql"
+  ],
+  "tables": [
+    {
+      "name": "addresses",
+      "qualified_name": "addresses",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "user_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 1,
+          "comment": "Owner of this address",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "label",
+          "data_type": "VARCHAR(50)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 50,
+          "default": "'home'",
+          "comment": "home, office, or other label",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "street",
+          "data_type": "VARCHAR(255)",
+          "nullable": false,
+          "ordinal": 3,
+          "length": 255,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "city",
+          "data_type": "VARCHAR(100)",
+          "nullable": false,
+          "ordinal": 4,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "province",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 5,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "postal_code",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "ordinal": 6,
+          "length": 20,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "country_code",
+          "data_type": "CHAR(2)",
+          "nullable": false,
+          "ordinal": 7,
+          "length": 2,
+          "default": "'ID'",
+          "comment": "ISO 3166-1 alpha-2",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_default",
+          "data_type": "TINYINT(1)",
+          "nullable": false,
+          "ordinal": 8,
+          "length": 1,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 9,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_addresses_user",
+          "columns": [
+            "user_id"
+          ],
+          "ref_table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_addresses_city",
+          "columns": [
+            "city"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_addresses_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 51,
+            "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "comment": "Postal addresses belonging to users",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 51,
+        "statement": "CREATE TABLE `addresses` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Owner of this address', `label` VARCHAR(50)",
+        "explicit": true
+      }
+    },
+    {
+      "name": "categories",
+      "qualified_name": "categories",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        },
+        {
+          "name": "parent_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "ordinal": 1,
+          "comment": "Parent category; NULL for top-level",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        },
+        {
+          "name": "name",
+          "data_type": "VARCHAR(100)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        },
+        {
+          "name": "slug",
+          "data_type": "VARCHAR(120)",
+          "nullable": false,
+          "ordinal": 3,
+          "length": 120,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        },
+        {
+          "name": "description",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        },
+        {
+          "name": "sort_order",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 5,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_categories_parent",
+          "columns": [
+            "parent_id"
+          ],
+          "ref_table": "categories",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "SET NULL",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_categories_parent_id",
+          "columns": [
+            "parent_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_categories_slug",
+          "columns": [
+            "slug"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 74,
+            "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [],
+      "comment": "Product categories; self-referencing tree",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 74,
+        "statement": "CREATE TABLE `categories` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `parent_id` BIGINT UNSIGNED DEFAULT NULL COMMENT 'Parent category; NULL for top-level'",
+        "explicit": true
+      }
+    },
+    {
+      "name": "order_items",
+      "qualified_name": "order_items",
+      "columns": [
+        {
+          "name": "order_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "comment": "FK to orders.id; part of composite PK",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "product_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 1,
+          "comment": "FK to products.id; part of composite PK",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "quantity",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 2,
+          "default": "1",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "unit_price_cents",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 3,
+          "comment": "Price snapshot at purchase time",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "discount_cents",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "order_id",
+        "product_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_order_items_order",
+          "columns": [
+            "order_id"
+          ],
+          "ref_table": "orders",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_order_items_product",
+          "columns": [
+            "product_id"
+          ],
+          "ref_table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_order_items_product_id",
+          "columns": [
+            "product_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [
+        {
+          "name": "chk_order_items_quantity_positive",
+          "expression": "`quantity` > 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 167,
+            "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+            "explicit": true
+          }
+        }
+      ],
+      "comment": "Line items of an order; composite primary key",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 167,
+        "statement": "CREATE TABLE `order_items` ( `order_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to orders.id; part of composite PK', `product_id` BIGINT UNSIGNED NOT NULL COMMENT ",
+        "explicit": true
+      }
+    },
+    {
+      "name": "orders",
+      "qualified_name": "orders",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "user_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 1,
+          "comment": "Customer who placed the order",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "shipping_address_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "status",
+          "data_type": "ENUM('PENDING', 'PAID', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'REFUNDED')",
+          "nullable": false,
+          "ordinal": 3,
+          "default": "'pending'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "subtotal_cents",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "shipping_cents",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 5,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "tax_cents",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "total_cents",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 7,
+          "default": "0",
+          "comment": "subtotal + shipping + tax",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "currency",
+          "data_type": "CHAR(3)",
+          "nullable": false,
+          "ordinal": 8,
+          "length": 3,
+          "default": "'IDR'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "placed_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 9,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "updated_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 10,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_orders_shipping_address",
+          "columns": [
+            "shipping_address_id"
+          ],
+          "ref_table": "addresses",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "SET NULL",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_orders_user",
+          "columns": [
+            "user_id"
+          ],
+          "ref_table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_orders_shipping_address_id",
+          "columns": [
+            "shipping_address_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_orders_status_placed_at",
+          "columns": [
+            "status",
+            "placed_at"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_orders_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 141,
+            "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "comment": "Customer orders",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 141,
+        "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+        "explicit": true
+      }
+    },
+    {
+      "name": "payments",
+      "qualified_name": "payments",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "order_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "provider",
+          "data_type": "VARCHAR(50)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 50,
+          "default": "'manual'",
+          "comment": "e.g. manual, stripe, midtrans (fictional usage)",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "provider_reference",
+          "data_type": "VARCHAR(128)",
+          "nullable": true,
+          "ordinal": 3,
+          "length": 128,
+          "comment": "External transaction reference",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "amount_cents",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "currency",
+          "data_type": "CHAR(3)",
+          "nullable": false,
+          "ordinal": 5,
+          "length": 3,
+          "default": "'IDR'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "status",
+          "data_type": "ENUM('INITIATED', 'AUTHORIZED', 'CAPTURED', 'FAILED', 'REFUNDED')",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "'initiated'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "paid_at",
+          "data_type": "TIMESTAMP",
+          "nullable": true,
+          "ordinal": 7,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 8,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_payments_order",
+          "columns": [
+            "order_id"
+          ],
+          "ref_table": "orders",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_payments_order_id",
+          "columns": [
+            "order_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_payments_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_payments_provider_reference",
+          "columns": [
+            "provider",
+            "provider_reference"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 186,
+            "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [],
+      "comment": "Payment attempts for orders",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 186,
+        "statement": "CREATE TABLE `payments` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `order_id` BIGINT UNSIGNED NOT NULL, `provider` VARCHAR(50) NOT NULL DEFAULT 'manual' CO",
+        "explicit": true
+      }
+    },
+    {
+      "name": "product_categories",
+      "qualified_name": "product_categories",
+      "columns": [
+        {
+          "name": "product_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "comment": "FK to products.id",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 125,
+            "statement": "CREATE TABLE `product_categories` ( `product_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to products.id', `category_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to cat",
+            "explicit": true
+          }
+        },
+        {
+          "name": "category_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 1,
+          "comment": "FK to categories.id",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 125,
+            "statement": "CREATE TABLE `product_categories` ( `product_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to products.id', `category_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to cat",
+            "explicit": true
+          }
+        },
+        {
+          "name": "assigned_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 2,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 125,
+            "statement": "CREATE TABLE `product_categories` ( `product_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to products.id', `category_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to cat",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "product_id",
+        "category_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_product_categories_category",
+          "columns": [
+            "category_id"
+          ],
+          "ref_table": "categories",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 125,
+            "statement": "CREATE TABLE `product_categories` ( `product_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to products.id', `category_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to cat",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_product_categories_product",
+          "columns": [
+            "product_id"
+          ],
+          "ref_table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 125,
+            "statement": "CREATE TABLE `product_categories` ( `product_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to products.id', `category_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to cat",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_product_categories_category_id",
+          "columns": [
+            "category_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 125,
+            "statement": "CREATE TABLE `product_categories` ( `product_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to products.id', `category_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to cat",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "comment": "Many-to-many junction between products and categories",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 125,
+        "statement": "CREATE TABLE `product_categories` ( `product_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to products.id', `category_id` BIGINT UNSIGNED NOT NULL COMMENT 'FK to cat",
+        "explicit": true
+      }
+    },
+    {
+      "name": "products",
+      "qualified_name": "products",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "sku",
+          "data_type": "VARCHAR(64)",
+          "nullable": false,
+          "ordinal": 1,
+          "length": 64,
+          "comment": "Stock keeping unit, unique per product",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "name",
+          "data_type": "VARCHAR(255)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 255,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "description",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "price_cents",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "0",
+          "comment": "Unit price in minor currency units",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "currency",
+          "data_type": "CHAR(3)",
+          "nullable": false,
+          "ordinal": 5,
+          "length": 3,
+          "default": "'IDR'",
+          "comment": "ISO 4217 currency code",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "stock_quantity",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_published",
+          "data_type": "TINYINT(1)",
+          "nullable": false,
+          "ordinal": 7,
+          "length": 1,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 8,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "updated_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 9,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_products_is_published_price",
+          "columns": [
+            "is_published",
+            "price_cents"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_products_name",
+          "columns": [
+            "name"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_products_sku",
+          "columns": [
+            "sku"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 94,
+            "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [],
+      "comment": "Sellable products",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 94,
+        "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+        "explicit": true
+      }
+    },
+    {
+      "name": "reviews",
+      "qualified_name": "reviews",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "product_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "user_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "order_id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": true,
+          "ordinal": 3,
+          "comment": "Verified purchase order, if any",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "rating",
+          "data_type": "TINYINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 4,
+          "comment": "1 to 5 stars",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "title",
+          "data_type": "VARCHAR(150)",
+          "nullable": true,
+          "ordinal": 5,
+          "length": 150,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "body",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 6,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_approved",
+          "data_type": "TINYINT(1)",
+          "nullable": false,
+          "ordinal": 7,
+          "length": 1,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 8,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_reviews_order",
+          "columns": [
+            "order_id"
+          ],
+          "ref_table": "orders",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "SET NULL",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_reviews_product",
+          "columns": [
+            "product_id"
+          ],
+          "ref_table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_reviews_user",
+          "columns": [
+            "user_id"
+          ],
+          "ref_table": "users",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_reviews_order_id",
+          "columns": [
+            "order_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_reviews_product_rating",
+          "columns": [
+            "product_id",
+            "rating"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_reviews_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_reviews_product_user",
+          "columns": [
+            "product_id",
+            "user_id"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": "chk_reviews_rating_range",
+          "expression": "`rating` BETWEEN 1 AND 5",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 209,
+            "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+            "explicit": true
+          }
+        }
+      ],
+      "comment": "Customer product reviews",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 209,
+        "statement": "CREATE TABLE `reviews` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `product_id` BIGINT UNSIGNED NOT NULL, `user_id` BIGINT UNSIGNED NOT NULL, `order_id` BIG",
+        "explicit": true
+      }
+    },
+    {
+      "name": "users",
+      "qualified_name": "users",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT UNSIGNED",
+          "nullable": false,
+          "ordinal": 0,
+          "comment": "Surrogate primary key",
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "email",
+          "data_type": "VARCHAR(255)",
+          "nullable": false,
+          "ordinal": 1,
+          "length": 255,
+          "comment": "Unique login email address",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "password_hash",
+          "data_type": "VARCHAR(255)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 255,
+          "comment": "Argon2id password hash",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "first_name",
+          "data_type": "VARCHAR(100)",
+          "nullable": false,
+          "ordinal": 3,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "last_name",
+          "data_type": "VARCHAR(100)",
+          "nullable": false,
+          "ordinal": 4,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "phone",
+          "data_type": "VARCHAR(32)",
+          "nullable": true,
+          "ordinal": 5,
+          "length": 32,
+          "comment": "E.164 phone number, optional",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_active",
+          "data_type": "TINYINT(1)",
+          "nullable": false,
+          "ordinal": 6,
+          "length": 1,
+          "default": "1",
+          "comment": "1 = active, 0 = deactivated",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 7,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "updated_at",
+          "data_type": "TIMESTAMP",
+          "nullable": false,
+          "ordinal": 8,
+          "default": "CURRENT_TIMESTAMP()",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_users_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_users_last_name",
+          "columns": [
+            "last_name"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_users_email",
+          "columns": [
+            "email"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 17,
+            "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [],
+      "comment": "Registered customers and staff accounts",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 17,
+        "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+        "explicit": true
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "order_totals",
+      "qualified_name": "order_totals",
+      "columns": [
+        "order_id",
+        "user_id",
+        "status",
+        "item_count",
+        "items_total_cents",
+        "total_cents",
+        "placed_at"
+      ],
+      "definition": "SELECT o.`id` AS `order_id`, o.`user_id` AS `user_id`, o.`status` AS `status`, COUNT(oi.`product_id`) AS `item_count`, COALESCE(SUM(oi.`quantity` * oi.`unit_price_cents` - oi.`discount_cents`), 0) AS `items_total_cents`, o.`total_cents` AS `total_cents`, o.`placed_at` AS `placed_at` FROM `orders` AS o LEFT JOIN `order_items` AS oi ON oi.`order_id` = o.`id` GROUP BY o.`id`, o.`user_id`, o.`status`, o.`total_cents`, o.`placed_at`",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 236,
+        "statement": "CREATE OR REPLACE VIEW `order_totals` AS SELECT o.`id` AS `order_id`, o.`user_id` AS `user_id`, o.`status` AS `status`, COUNT(oi.`product_id`) AS `item_count`, ",
+        "explicit": true
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "info",
+      "code": "unsupported-column-constraint",
+      "message": "column constraint OnUpdateColumnConstraint on updated_at recorded as diagnostic only",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 17,
+        "statement": "CREATE TABLE `users` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Surrogate primary key', `email` VARCHAR(255) NOT NULL COMMENT 'Unique login email a",
+        "explicit": true
+      }
+    },
+    {
+      "severity": "info",
+      "code": "unsupported-column-constraint",
+      "message": "column constraint OnUpdateColumnConstraint on updated_at recorded as diagnostic only",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 94,
+        "statement": "CREATE TABLE `products` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(64) NOT NULL COMMENT 'Stock keeping unit, unique per product', `name` VARC",
+        "explicit": true
+      }
+    },
+    {
+      "severity": "info",
+      "code": "unsupported-column-constraint",
+      "message": "column constraint OnUpdateColumnConstraint on updated_at recorded as diagnostic only",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 141,
+        "statement": "CREATE TABLE `orders` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `user_id` BIGINT UNSIGNED NOT NULL COMMENT 'Customer who placed the order', `shipping_addr",
+        "explicit": true
+      }
+    },
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 1 COMMIT statement(s); data statements are never executed during static reconstruction"
+    },
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 5 INSERT statement(s); data statements are never executed during static reconstruction"
+    },
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 2 SET statement(s); data statements are never executed during static reconstruction"
+    },
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 1 START statement(s); data statements are never executed during static reconstruction"
+    }
+  ],
+  "relationships": [
+    {
+      "source_table": "addresses",
+      "source_columns": [
+        "user_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_addresses_user"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_addresses_user",
+      "nullable": false
+    },
+    {
+      "source_table": "categories",
+      "source_columns": [
+        "parent_id"
+      ],
+      "target_table": "categories",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": true,
+      "evidence": [
+        "declared foreign key fk_categories_parent"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_categories_parent",
+      "nullable": true
+    },
+    {
+      "source_table": "order_items",
+      "source_columns": [
+        "order_id"
+      ],
+      "target_table": "orders",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_order_items_order"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_order_items_order",
+      "nullable": false
+    },
+    {
+      "source_table": "order_items",
+      "source_columns": [
+        "product_id"
+      ],
+      "target_table": "products",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_order_items_product"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_order_items_product",
+      "nullable": false
+    },
+    {
+      "source_table": "orders",
+      "source_columns": [
+        "shipping_address_id"
+      ],
+      "target_table": "addresses",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_orders_shipping_address"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_orders_shipping_address",
+      "nullable": true
+    },
+    {
+      "source_table": "orders",
+      "source_columns": [
+        "user_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_orders_user"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_orders_user",
+      "nullable": false
+    },
+    {
+      "source_table": "payments",
+      "source_columns": [
+        "order_id"
+      ],
+      "target_table": "orders",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_payments_order"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_payments_order",
+      "nullable": false
+    },
+    {
+      "source_table": "product_categories",
+      "source_columns": [
+        "category_id"
+      ],
+      "target_table": "categories",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_product_categories_category"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_product_categories_category",
+      "nullable": false
+    },
+    {
+      "source_table": "product_categories",
+      "source_columns": [
+        "product_id"
+      ],
+      "target_table": "products",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_product_categories_product"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_product_categories_product",
+      "nullable": false
+    },
+    {
+      "source_table": "reviews",
+      "source_columns": [
+        "order_id"
+      ],
+      "target_table": "orders",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_reviews_order"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_reviews_order",
+      "nullable": true
+    },
+    {
+      "source_table": "reviews",
+      "source_columns": [
+        "product_id"
+      ],
+      "target_table": "products",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_reviews_product"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_reviews_product",
+      "nullable": false
+    },
+    {
+      "source_table": "reviews",
+      "source_columns": [
+        "user_id"
+      ],
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_reviews_user"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_reviews_user",
+      "nullable": false
+    }
+  ]
+}
