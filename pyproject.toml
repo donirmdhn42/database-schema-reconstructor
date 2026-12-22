@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "database-schema-reconstructor"
+version = "0.1.0"
+description = "Reconstruct, understand, document, and validate database schemas from SQL dumps, migrations, and SQLite files."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Doni Ramadhan" }]
+keywords = ["database", "schema", "reverse-engineering", "erd", "sql",
+            "mermaid", "dbml", "agent-skills"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+    "Topic :: Software Development :: Documentation",
+]
+# SQLGlot (MIT) is the only runtime dependency: a mature multi-dialect SQL
+# parser. Everything else is the Python standard library.
+dependencies = ["sqlglot>=25,<31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4", "build>=1.0"]
+
+[project.scripts]
+schema-reconstructor = "schema_reconstructor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/donirmdhn42/database-schema-reconstructor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
