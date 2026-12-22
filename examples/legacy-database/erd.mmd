@@ -1,0 +1,93 @@
+erDiagram
+    audit_log {
+        INT log_id
+        INT user_id
+        INT cust_id
+        INT customer_id
+        INT product_id
+        INT order_id
+        INT owner_id
+        VARCHAR_100 action
+        VARCHAR_50 created_at
+    }
+    Categories {
+        INT cat_id PK
+        VARCHAR_100 cat_name
+        INT parent_cat
+    }
+    Customers {
+        INT cust_id PK
+        VARCHAR_100 cust_name
+        VARCHAR_100 customer_email
+        VARCHAR_20 phone
+        TEXT address
+        VARCHAR_50 user_id
+    }
+    order_details {
+        INT id
+        INT order_id
+        INT product_id
+        INT qty
+        VARCHAR_20 price
+        INT owner_id
+    }
+    reviews_tbl {
+        INT review_id
+        INT product_id
+        VARCHAR_100 user_id
+        INT customer_id
+        INT rating
+        TEXT comment
+        INT owner_id
+    }
+    settings {
+        VARCHAR_100 setting_key
+        TEXT setting_value
+        VARCHAR_36 user_id
+        VARCHAR_36 owner_id
+    }
+    tbl_orders {
+        INT order_id
+        INT customer_id
+        INT cust_id
+        INT user_id
+        VARCHAR_50 order_date
+        VARCHAR_20 total
+        VARCHAR_20 status
+        INT owner_id
+    }
+    tbl_payments {
+        INT payment_id PK
+        INT order_id
+        INT customer_id
+        DECIMAL_10__2 amount
+        VARCHAR_30 method
+        DATETIME paid_at
+    }
+    tbl_products {
+        INT product_id
+        VARCHAR_255 prod_name
+        DECIMAL_10__2 price
+        INT stock
+        INT category_id
+        INT supplier_id
+        INT owner_id
+    }
+    tbl_suppliers {
+        INT supplier_id PK
+        VARCHAR_150 supplier_name
+        VARCHAR_100 contact
+        INT owner_id
+    }
+    tbl_users {
+        INT user_id
+        VARCHAR_50 username
+        VARCHAR_100 email
+        VARCHAR_255 pass
+        VARCHAR_30 created
+    }
+    Customers ||--o{ audit_log : "inferred"
+    Customers ||--o{ reviews_tbl : "inferred"
+    Customers ||--o{ tbl_orders : "inferred"
+    Customers ||--o{ tbl_payments : "inferred"
+    Categories ||--o{ tbl_products : "inferred"

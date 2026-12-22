@@ -1,0 +1,1574 @@
+{
+  "name": null,
+  "dialect": "mysql",
+  "source_files": [
+    "examples/legacy-database/schema.sql"
+  ],
+  "tables": [
+    {
+      "name": "audit_log",
+      "qualified_name": "audit_log",
+      "columns": [
+        {
+          "name": "log_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "user_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "cust_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "customer_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "product_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "order_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "owner_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 6,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "action",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 7,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "VARCHAR(50)",
+          "nullable": true,
+          "ordinal": 8,
+          "length": 50,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_owner_id",
+          "columns": [
+            "owner_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_owner_id_2",
+          "columns": [
+            "owner_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 98,
+            "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 98,
+        "statement": "CREATE TABLE audit_log ( log_id INT, user_id INT, cust_id INT, customer_id INT, product_id INT, order_id INT, owner_id INT, action VARCHAR(100), created_at VARC",
+        "explicit": true
+      }
+    },
+    {
+      "name": "Categories",
+      "qualified_name": "Categories",
+      "columns": [
+        {
+          "name": "cat_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 35,
+            "statement": "CREATE TABLE Categories ( cat_id INT NOT NULL, cat_name VARCHAR(100), parent_cat INT, PRIMARY KEY (cat_id) ) ENGINE=InnoDB",
+            "explicit": true
+          }
+        },
+        {
+          "name": "cat_name",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 1,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 35,
+            "statement": "CREATE TABLE Categories ( cat_id INT NOT NULL, cat_name VARCHAR(100), parent_cat INT, PRIMARY KEY (cat_id) ) ENGINE=InnoDB",
+            "explicit": true
+          }
+        },
+        {
+          "name": "parent_cat",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 35,
+            "statement": "CREATE TABLE Categories ( cat_id INT NOT NULL, cat_name VARCHAR(100), parent_cat INT, PRIMARY KEY (cat_id) ) ENGINE=InnoDB",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "cat_id"
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 35,
+        "statement": "CREATE TABLE Categories ( cat_id INT NOT NULL, cat_name VARCHAR(100), parent_cat INT, PRIMARY KEY (cat_id) ) ENGINE=InnoDB",
+        "explicit": true
+      }
+    },
+    {
+      "name": "Customers",
+      "qualified_name": "Customers",
+      "columns": [
+        {
+          "name": "cust_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 11,
+            "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+            "explicit": true
+          }
+        },
+        {
+          "name": "cust_name",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 1,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 11,
+            "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+            "explicit": true
+          }
+        },
+        {
+          "name": "customer_email",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 2,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 11,
+            "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+            "explicit": true
+          }
+        },
+        {
+          "name": "phone",
+          "data_type": "VARCHAR(20)",
+          "nullable": true,
+          "ordinal": 3,
+          "length": 20,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 11,
+            "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+            "explicit": true
+          }
+        },
+        {
+          "name": "address",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 11,
+            "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+            "explicit": true
+          }
+        },
+        {
+          "name": "user_id",
+          "data_type": "VARCHAR(50)",
+          "nullable": true,
+          "ordinal": 5,
+          "length": 50,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 11,
+            "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "cust_id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_cust_name",
+          "columns": [
+            "cust_name"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 11,
+            "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_cust_name2",
+          "columns": [
+            "cust_name"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 11,
+            "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 11,
+        "statement": "CREATE TABLE Customers ( cust_id INT NOT NULL, cust_name VARCHAR(100), customer_email VARCHAR(100), phone VARCHAR(20), address TEXT, user_id VARCHAR(50), PRIMAR",
+        "explicit": true
+      }
+    },
+    {
+      "name": "order_details",
+      "qualified_name": "order_details",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 57,
+            "statement": "CREATE TABLE order_details ( id INT, order_id INT, product_id INT, qty INT, price VARCHAR(20), owner_id INT ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        },
+        {
+          "name": "order_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 57,
+            "statement": "CREATE TABLE order_details ( id INT, order_id INT, product_id INT, qty INT, price VARCHAR(20), owner_id INT ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        },
+        {
+          "name": "product_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 57,
+            "statement": "CREATE TABLE order_details ( id INT, order_id INT, product_id INT, qty INT, price VARCHAR(20), owner_id INT ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        },
+        {
+          "name": "qty",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 57,
+            "statement": "CREATE TABLE order_details ( id INT, order_id INT, product_id INT, qty INT, price VARCHAR(20), owner_id INT ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        },
+        {
+          "name": "price",
+          "data_type": "VARCHAR(20)",
+          "nullable": true,
+          "ordinal": 4,
+          "length": 20,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 57,
+            "statement": "CREATE TABLE order_details ( id INT, order_id INT, product_id INT, qty INT, price VARCHAR(20), owner_id INT ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        },
+        {
+          "name": "owner_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 57,
+            "statement": "CREATE TABLE order_details ( id INT, order_id INT, product_id INT, qty INT, price VARCHAR(20), owner_id INT ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 57,
+        "statement": "CREATE TABLE order_details ( id INT, order_id INT, product_id INT, qty INT, price VARCHAR(20), owner_id INT ) ENGINE=MyISAM",
+        "explicit": true
+      }
+    },
+    {
+      "name": "reviews_tbl",
+      "qualified_name": "reviews_tbl",
+      "columns": [
+        {
+          "name": "review_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        },
+        {
+          "name": "product_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        },
+        {
+          "name": "user_id",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 2,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        },
+        {
+          "name": "customer_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        },
+        {
+          "name": "rating",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        },
+        {
+          "name": "comment",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        },
+        {
+          "name": "owner_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 6,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_product_id",
+          "columns": [
+            "product_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 78,
+            "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 78,
+        "statement": "CREATE TABLE reviews_tbl ( review_id INT, product_id INT, user_id VARCHAR(100), customer_id INT, rating INT, comment TEXT, owner_id INT, KEY idx_product_id (pro",
+        "explicit": true
+      }
+    },
+    {
+      "name": "settings",
+      "qualified_name": "settings",
+      "columns": [
+        {
+          "name": "setting_key",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 0,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 113,
+            "statement": "CREATE TABLE settings ( setting_key VARCHAR(100), setting_value TEXT, user_id VARCHAR(36), owner_id VARCHAR(36) ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        },
+        {
+          "name": "setting_value",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 113,
+            "statement": "CREATE TABLE settings ( setting_key VARCHAR(100), setting_value TEXT, user_id VARCHAR(36), owner_id VARCHAR(36) ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        },
+        {
+          "name": "user_id",
+          "data_type": "VARCHAR(36)",
+          "nullable": true,
+          "ordinal": 2,
+          "length": 36,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 113,
+            "statement": "CREATE TABLE settings ( setting_key VARCHAR(100), setting_value TEXT, user_id VARCHAR(36), owner_id VARCHAR(36) ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        },
+        {
+          "name": "owner_id",
+          "data_type": "VARCHAR(36)",
+          "nullable": true,
+          "ordinal": 3,
+          "length": 36,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 113,
+            "statement": "CREATE TABLE settings ( setting_key VARCHAR(100), setting_value TEXT, user_id VARCHAR(36), owner_id VARCHAR(36) ) ENGINE=MyISAM",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 113,
+        "statement": "CREATE TABLE settings ( setting_key VARCHAR(100), setting_value TEXT, user_id VARCHAR(36), owner_id VARCHAR(36) ) ENGINE=MyISAM",
+        "explicit": true
+      }
+    },
+    {
+      "name": "tbl_orders",
+      "qualified_name": "tbl_orders",
+      "columns": [
+        {
+          "name": "order_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "customer_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "cust_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "user_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "order_date",
+          "data_type": "VARCHAR(50)",
+          "nullable": true,
+          "ordinal": 4,
+          "length": 50,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "total",
+          "data_type": "VARCHAR(20)",
+          "nullable": true,
+          "ordinal": 5,
+          "length": 20,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "status",
+          "data_type": "VARCHAR(20)",
+          "nullable": true,
+          "ordinal": 6,
+          "length": 20,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "owner_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 7,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_cust_id",
+          "columns": [
+            "cust_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_customer_id",
+          "columns": [
+            "customer_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_customer_id_2",
+          "columns": [
+            "customer_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_order_id",
+          "columns": [
+            "order_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 42,
+            "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 42,
+        "statement": "CREATE TABLE tbl_orders ( order_id INT, customer_id INT, cust_id INT, user_id INT, order_date VARCHAR(50), total VARCHAR(20), status VARCHAR(20), owner_id INT, ",
+        "explicit": true
+      }
+    },
+    {
+      "name": "tbl_payments",
+      "qualified_name": "tbl_payments",
+      "columns": [
+        {
+          "name": "payment_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 66,
+            "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+            "explicit": true
+          }
+        },
+        {
+          "name": "order_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 66,
+            "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+            "explicit": true
+          }
+        },
+        {
+          "name": "customer_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 66,
+            "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+            "explicit": true
+          }
+        },
+        {
+          "name": "amount",
+          "data_type": "DECIMAL(10, 2)",
+          "nullable": true,
+          "ordinal": 3,
+          "precision": 10,
+          "scale": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 66,
+            "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+            "explicit": true
+          }
+        },
+        {
+          "name": "method",
+          "data_type": "VARCHAR(30)",
+          "nullable": true,
+          "ordinal": 4,
+          "length": 30,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 66,
+            "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+            "explicit": true
+          }
+        },
+        {
+          "name": "paid_at",
+          "data_type": "DATETIME",
+          "nullable": true,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 66,
+            "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "payment_id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_order_id",
+          "columns": [
+            "order_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 66,
+            "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_order_id_dup",
+          "columns": [
+            "order_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 66,
+            "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 66,
+        "statement": "CREATE TABLE tbl_payments ( payment_id INT NOT NULL, order_id INT, customer_id INT, amount DECIMAL(10,2), method VARCHAR(30), paid_at DATETIME, PRIMARY KEY (pay",
+        "explicit": true
+      }
+    },
+    {
+      "name": "tbl_products",
+      "qualified_name": "tbl_products",
+      "columns": [
+        {
+          "name": "product_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        },
+        {
+          "name": "prod_name",
+          "data_type": "VARCHAR(255)",
+          "nullable": true,
+          "ordinal": 1,
+          "length": 255,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        },
+        {
+          "name": "price",
+          "data_type": "DECIMAL(10, 2)",
+          "nullable": true,
+          "ordinal": 2,
+          "precision": 10,
+          "scale": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        },
+        {
+          "name": "stock",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        },
+        {
+          "name": "category_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        },
+        {
+          "name": "supplier_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        },
+        {
+          "name": "owner_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 6,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_category_id",
+          "columns": [
+            "category_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_product_id",
+          "columns": [
+            "product_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 23,
+            "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 23,
+        "statement": "CREATE TABLE tbl_products ( product_id INT, prod_name VARCHAR(255), price DECIMAL(10,2), stock INT, category_id INT, supplier_id INT, owner_id INT, KEY idx_prod",
+        "explicit": true
+      }
+    },
+    {
+      "name": "tbl_suppliers",
+      "qualified_name": "tbl_suppliers",
+      "columns": [
+        {
+          "name": "supplier_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 90,
+            "statement": "CREATE TABLE tbl_suppliers ( supplier_id INT NOT NULL, supplier_name VARCHAR(150), contact VARCHAR(100), owner_id INT, PRIMARY KEY (supplier_id) ) ENGINE=InnoDB",
+            "explicit": true
+          }
+        },
+        {
+          "name": "supplier_name",
+          "data_type": "VARCHAR(150)",
+          "nullable": true,
+          "ordinal": 1,
+          "length": 150,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 90,
+            "statement": "CREATE TABLE tbl_suppliers ( supplier_id INT NOT NULL, supplier_name VARCHAR(150), contact VARCHAR(100), owner_id INT, PRIMARY KEY (supplier_id) ) ENGINE=InnoDB",
+            "explicit": true
+          }
+        },
+        {
+          "name": "contact",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 2,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 90,
+            "statement": "CREATE TABLE tbl_suppliers ( supplier_id INT NOT NULL, supplier_name VARCHAR(150), contact VARCHAR(100), owner_id INT, PRIMARY KEY (supplier_id) ) ENGINE=InnoDB",
+            "explicit": true
+          }
+        },
+        {
+          "name": "owner_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 90,
+            "statement": "CREATE TABLE tbl_suppliers ( supplier_id INT NOT NULL, supplier_name VARCHAR(150), contact VARCHAR(100), owner_id INT, PRIMARY KEY (supplier_id) ) ENGINE=InnoDB",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "supplier_id"
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 90,
+        "statement": "CREATE TABLE tbl_suppliers ( supplier_id INT NOT NULL, supplier_name VARCHAR(150), contact VARCHAR(100), owner_id INT, PRIMARY KEY (supplier_id) ) ENGINE=InnoDB",
+        "explicit": true
+      }
+    },
+    {
+      "name": "tbl_users",
+      "qualified_name": "tbl_users",
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        },
+        {
+          "name": "username",
+          "data_type": "VARCHAR(50)",
+          "nullable": true,
+          "ordinal": 1,
+          "length": 50,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        },
+        {
+          "name": "email",
+          "data_type": "VARCHAR(100)",
+          "nullable": true,
+          "ordinal": 2,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        },
+        {
+          "name": "pass",
+          "data_type": "VARCHAR(255)",
+          "nullable": true,
+          "ordinal": 3,
+          "length": 255,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created",
+          "data_type": "VARCHAR(30)",
+          "nullable": true,
+          "ordinal": 4,
+          "length": 30,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_email",
+          "columns": [
+            "email"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_email_dup",
+          "columns": [
+            "email"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_user_id_2",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "mysql",
+            "line": 1,
+            "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "mysql",
+        "line": 1,
+        "statement": "CREATE TABLE tbl_users ( user_id INT, username VARCHAR(50), email VARCHAR(100), pass VARCHAR(255), created VARCHAR(30), KEY idx_user_id (user_id), KEY idx_user_",
+        "explicit": true
+      }
+    }
+  ],
+  "views": [],
+  "diagnostics": [],
+  "relationships": [
+    {
+      "source_table": "audit_log",
+      "source_columns": [
+        "customer_id"
+      ],
+      "target_table": "Customers",
+      "target_columns": [
+        "cust_id"
+      ],
+      "classification": "inferred",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "naming convention: customer_id matches customer_id",
+        "target Customers.cust_id is a primary key or unique key",
+        "compatible types: INT / INT",
+        "no foreign key is declared for this column"
+      ],
+      "verified_by_human": false,
+      "nullable": true,
+      "confidence": "high",
+      "explanation": "Multiple structural signals agree, but no constraint declares this relationship; verify before relying on it."
+    },
+    {
+      "source_table": "reviews_tbl",
+      "source_columns": [
+        "customer_id"
+      ],
+      "target_table": "Customers",
+      "target_columns": [
+        "cust_id"
+      ],
+      "classification": "inferred",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "naming convention: customer_id matches customer_id",
+        "target Customers.cust_id is a primary key or unique key",
+        "compatible types: INT / INT",
+        "no foreign key is declared for this column"
+      ],
+      "verified_by_human": false,
+      "nullable": true,
+      "confidence": "high",
+      "explanation": "Multiple structural signals agree, but no constraint declares this relationship; verify before relying on it."
+    },
+    {
+      "source_table": "tbl_orders",
+      "source_columns": [
+        "customer_id"
+      ],
+      "target_table": "Customers",
+      "target_columns": [
+        "cust_id"
+      ],
+      "classification": "inferred",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "naming convention: customer_id matches customer_id",
+        "target Customers.cust_id is a primary key or unique key",
+        "compatible types: INT / INT",
+        "no foreign key is declared for this column"
+      ],
+      "verified_by_human": false,
+      "nullable": true,
+      "confidence": "high",
+      "explanation": "Multiple structural signals agree, but no constraint declares this relationship; verify before relying on it."
+    },
+    {
+      "source_table": "tbl_payments",
+      "source_columns": [
+        "customer_id"
+      ],
+      "target_table": "Customers",
+      "target_columns": [
+        "cust_id"
+      ],
+      "classification": "inferred",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "naming convention: customer_id matches customer_id",
+        "target Customers.cust_id is a primary key or unique key",
+        "compatible types: INT / INT",
+        "no foreign key is declared for this column"
+      ],
+      "verified_by_human": false,
+      "nullable": true,
+      "confidence": "high",
+      "explanation": "Multiple structural signals agree, but no constraint declares this relationship; verify before relying on it."
+    },
+    {
+      "source_table": "tbl_products",
+      "source_columns": [
+        "category_id"
+      ],
+      "target_table": "Categories",
+      "target_columns": [
+        "cat_id"
+      ],
+      "classification": "inferred",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "naming convention: category_id matches category_id",
+        "target Categories.cat_id is a primary key or unique key",
+        "compatible types: INT / INT",
+        "no foreign key is declared for this column"
+      ],
+      "verified_by_human": false,
+      "nullable": true,
+      "confidence": "high",
+      "explanation": "Multiple structural signals agree, but no constraint declares this relationship; verify before relying on it."
+    }
+  ]
+}
