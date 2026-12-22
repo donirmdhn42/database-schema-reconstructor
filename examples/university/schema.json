@@ -1,0 +1,2124 @@
+{
+  "name": null,
+  "dialect": "postgres",
+  "source_files": [
+    "examples/university/schema.sql"
+  ],
+  "tables": [
+    {
+      "name": "academic_programs",
+      "qualified_name": "public.academic_programs",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "department_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "code",
+          "data_type": "VARCHAR(30)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 30,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "name",
+          "data_type": "VARCHAR(200)",
+          "nullable": false,
+          "ordinal": 3,
+          "length": 200,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "degree_level",
+          "data_type": "VARCHAR(30)",
+          "nullable": false,
+          "ordinal": 4,
+          "length": 30,
+          "default": "'bachelor'",
+          "comment": "diploma | bachelor | master | doctorate",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "total_credits_required",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 5,
+          "default": "144",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_active",
+          "data_type": "BOOLEAN",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "TRUE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_academic_programs_department",
+          "columns": [
+            "department_id"
+          ],
+          "ref_table": "departments",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [],
+      "unique_constraints": [
+        {
+          "name": "uq_academic_programs_department_code",
+          "columns": [
+            "department_id",
+            "code"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": "chk_academic_programs_credits_positive",
+          "expression": "total_credits_required > 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "chk_academic_programs_degree_level",
+          "expression": "degree_level IN ('diploma', 'bachelor', 'master', 'doctorate')",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 30,
+            "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+            "explicit": true
+          }
+        }
+      ],
+      "schema": "public",
+      "comment": "Degree programs offered by a department",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 30,
+        "statement": "CREATE TABLE public.academic_programs ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, code character varying(30) NOT NULL",
+        "explicit": true
+      }
+    },
+    {
+      "name": "classrooms",
+      "qualified_name": "public.classrooms",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 135,
+            "statement": "CREATE TABLE public.classrooms ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, building character varying(100) NOT NULL, room_number character varying(30",
+            "explicit": true
+          }
+        },
+        {
+          "name": "building",
+          "data_type": "VARCHAR(100)",
+          "nullable": false,
+          "ordinal": 1,
+          "length": 100,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 135,
+            "statement": "CREATE TABLE public.classrooms ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, building character varying(100) NOT NULL, room_number character varying(30",
+            "explicit": true
+          }
+        },
+        {
+          "name": "room_number",
+          "data_type": "VARCHAR(30)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 30,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 135,
+            "statement": "CREATE TABLE public.classrooms ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, building character varying(100) NOT NULL, room_number character varying(30",
+            "explicit": true
+          }
+        },
+        {
+          "name": "capacity",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 3,
+          "default": "40",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 135,
+            "statement": "CREATE TABLE public.classrooms ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, building character varying(100) NOT NULL, room_number character varying(30",
+            "explicit": true
+          }
+        },
+        {
+          "name": "has_projector",
+          "data_type": "BOOLEAN",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "TRUE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 135,
+            "statement": "CREATE TABLE public.classrooms ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, building character varying(100) NOT NULL, room_number character varying(30",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [
+        {
+          "name": "uq_classrooms_building_room",
+          "columns": [
+            "building",
+            "room_number"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 135,
+            "statement": "CREATE TABLE public.classrooms ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, building character varying(100) NOT NULL, room_number character varying(30",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": "chk_classrooms_capacity_positive",
+          "expression": "capacity > 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 135,
+            "statement": "CREATE TABLE public.classrooms ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, building character varying(100) NOT NULL, room_number character varying(30",
+            "explicit": true
+          }
+        }
+      ],
+      "schema": "public",
+      "comment": "Physical classrooms",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 135,
+        "statement": "CREATE TABLE public.classrooms ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, building character varying(100) NOT NULL, room_number character varying(30",
+        "explicit": true
+      }
+    },
+    {
+      "name": "courses",
+      "qualified_name": "public.courses",
+      "columns": [
+        {
+          "name": "department_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        },
+        {
+          "name": "code",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "ordinal": 1,
+          "length": 20,
+          "comment": "Course code within department, e.g. CS101",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        },
+        {
+          "name": "title",
+          "data_type": "VARCHAR(255)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 255,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        },
+        {
+          "name": "credits",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 3,
+          "default": "3",
+          "comment": "Credit hours; must be > 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        },
+        {
+          "name": "description",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_elective",
+          "data_type": "BOOLEAN",
+          "nullable": false,
+          "ordinal": 5,
+          "default": "FALSE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "department_id",
+        "code"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_courses_department",
+          "columns": [
+            "department_id"
+          ],
+          "ref_table": "departments",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_courses_title",
+          "columns": [
+            "title"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 118,
+            "statement": "CREATE INDEX idx_courses_title ON public.courses USING btree (title)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [
+        {
+          "name": "chk_courses_credits_max",
+          "expression": "credits <= 12",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        },
+        {
+          "name": "chk_courses_credits_positive",
+          "expression": "credits > 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 97,
+            "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+            "explicit": true
+          }
+        }
+      ],
+      "schema": "public",
+      "comment": "Courses identified compositely by department and course code",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 97,
+        "statement": "CREATE TABLE public.courses ( department_id integer NOT NULL, code character varying(20) NOT NULL, title character varying(255) NOT NULL, credits integer NOT NU",
+        "explicit": true
+      }
+    },
+    {
+      "name": "departments",
+      "qualified_name": "public.departments",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 16,
+            "statement": "CREATE TABLE public.departments ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code character varying(20) NOT NULL, name character varying(150) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "code",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "ordinal": 1,
+          "length": 20,
+          "comment": "Short department code, e.g. CS, MATH",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 16,
+            "statement": "CREATE TABLE public.departments ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code character varying(20) NOT NULL, name character varying(150) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "name",
+          "data_type": "VARCHAR(150)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 150,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 16,
+            "statement": "CREATE TABLE public.departments ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code character varying(20) NOT NULL, name character varying(150) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "faculty",
+          "data_type": "VARCHAR(150)",
+          "nullable": true,
+          "ordinal": 3,
+          "length": 150,
+          "default": "CAST('General' AS VARCHAR)",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 16,
+            "statement": "CREATE TABLE public.departments ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code character varying(20) NOT NULL, name character varying(150) NOT NULL",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMPTZ",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "CURRENT_TIMESTAMP",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 16,
+            "statement": "CREATE TABLE public.departments ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code character varying(20) NOT NULL, name character varying(150) NOT NULL",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [
+        {
+          "name": "uq_departments_code",
+          "columns": [
+            "code"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 16,
+            "statement": "CREATE TABLE public.departments ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code character varying(20) NOT NULL, name character varying(150) NOT NULL",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": "chk_departments_code_not_empty",
+          "expression": "LENGTH(TRIM(code)) > 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 16,
+            "statement": "CREATE TABLE public.departments ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code character varying(20) NOT NULL, name character varying(150) NOT NULL",
+            "explicit": true
+          }
+        }
+      ],
+      "schema": "public",
+      "comment": "Academic departments / study units",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 16,
+        "statement": "CREATE TABLE public.departments ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, code character varying(20) NOT NULL, name character varying(150) NOT NULL",
+        "explicit": true
+      }
+    },
+    {
+      "name": "enrollments",
+      "qualified_name": "public.enrollments",
+      "columns": [
+        {
+          "name": "student_id",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "department_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "course_code",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 20,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "semester_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "enrolled_at",
+          "data_type": "TIMESTAMPTZ",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "CURRENT_TIMESTAMP",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "grade",
+          "data_type": "VARCHAR(5)",
+          "nullable": true,
+          "ordinal": 5,
+          "length": 5,
+          "comment": "Letter grade, e.g. A, B+, NULL until graded",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "grade_points",
+          "data_type": "DECIMAL(3, 2)",
+          "nullable": true,
+          "ordinal": 6,
+          "precision": 3,
+          "scale": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "status",
+          "data_type": "VARCHAR(30)",
+          "nullable": false,
+          "ordinal": 7,
+          "length": 30,
+          "default": "'enrolled'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "student_id",
+        "department_id",
+        "course_code",
+        "semester_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_enrollments_course",
+          "columns": [
+            "department_id",
+            "course_code"
+          ],
+          "ref_table": "courses",
+          "ref_columns": [
+            "department_id",
+            "code"
+          ],
+          "ref_schema": "public",
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_enrollments_semester",
+          "columns": [
+            "semester_id"
+          ],
+          "ref_table": "semesters",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_enrollments_student",
+          "columns": [
+            "student_id"
+          ],
+          "ref_table": "students",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_enrollments_course_semester",
+          "columns": [
+            "department_id",
+            "course_code",
+            "semester_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 216,
+            "statement": "CREATE INDEX idx_enrollments_course_semester ON public.enrollments USING btree (department_id, course_code, semester_id)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_enrollments_semester_id",
+          "columns": [
+            "semester_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 219,
+            "statement": "CREATE INDEX idx_enrollments_semester_id ON public.enrollments USING btree (semester_id)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [
+        {
+          "name": "chk_enrollments_grade_points",
+          "expression": "grade_points IS NULL OR (grade_points >= 0 AND grade_points <= 4.00)",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        },
+        {
+          "name": "chk_enrollments_status",
+          "expression": "status IN ('enrolled', 'completed', 'withdrawn', 'failed')",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 186,
+            "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+            "explicit": true
+          }
+        }
+      ],
+      "schema": "public",
+      "comment": "Student course enrollments per semester; composite PK",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 186,
+        "statement": "CREATE TABLE public.enrollments ( student_id bigint NOT NULL, department_id integer NOT NULL, course_code character varying(20) NOT NULL, semester_id integer NO",
+        "explicit": true
+      }
+    },
+    {
+      "name": "lecturers",
+      "qualified_name": "public.lecturers",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "department_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "lecturer_number",
+          "data_type": "VARCHAR(30)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 30,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "full_name",
+          "data_type": "VARCHAR(200)",
+          "nullable": false,
+          "ordinal": 3,
+          "length": 200,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "email",
+          "data_type": "VARCHAR(255)",
+          "nullable": false,
+          "ordinal": 4,
+          "length": 255,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "academic_title",
+          "data_type": "VARCHAR(50)",
+          "nullable": true,
+          "ordinal": 5,
+          "length": 50,
+          "default": "CAST('M.Sc.' AS VARCHAR)",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_active",
+          "data_type": "BOOLEAN",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "TRUE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_lecturers_department",
+          "columns": [
+            "department_id"
+          ],
+          "ref_table": "departments",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_lecturers_department_id",
+          "columns": [
+            "department_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 95,
+            "statement": "CREATE INDEX idx_lecturers_department_id ON public.lecturers USING btree (department_id)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_lecturers_email",
+          "columns": [
+            "email"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "uq_lecturers_lecturer_number",
+          "columns": [
+            "lecturer_number"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 77,
+            "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [],
+      "schema": "public",
+      "comment": "Teaching staff belonging to a department",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 77,
+        "statement": "CREATE TABLE public.lecturers ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, lecturer_number character varying(30) NOT N",
+        "explicit": true
+      }
+    },
+    {
+      "name": "schedules",
+      "qualified_name": "public.schedules",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "department_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "course_code",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 20,
+          "comment": "Part of composite FK to courses.code",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "semester_id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "lecturer_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "classroom_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "day_of_week",
+          "data_type": "SMALLINT",
+          "nullable": false,
+          "ordinal": 6,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "starts_at",
+          "data_type": "TIME",
+          "nullable": false,
+          "ordinal": 7,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "ends_at",
+          "data_type": "TIME",
+          "nullable": false,
+          "ordinal": 8,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "group",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "ordinal": 9,
+          "length": 20,
+          "default": "'A'",
+          "comment": "Reserved word used as quoted identifier",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_schedules_classroom",
+          "columns": [
+            "classroom_id"
+          ],
+          "ref_table": "classrooms",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "SET NULL",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_schedules_course",
+          "columns": [
+            "department_id",
+            "course_code"
+          ],
+          "ref_table": "courses",
+          "ref_columns": [
+            "department_id",
+            "code"
+          ],
+          "ref_schema": "public",
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_schedules_lecturer",
+          "columns": [
+            "lecturer_id"
+          ],
+          "ref_table": "lecturers",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "SET NULL",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fk_schedules_semester",
+          "columns": [
+            "semester_id"
+          ],
+          "ref_table": "semesters",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_schedules_course",
+          "columns": [
+            "department_id",
+            "course_code"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 182,
+            "statement": "CREATE INDEX idx_schedules_course ON public.schedules USING btree (department_id, course_code)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_schedules_lecturer_id",
+          "columns": [
+            "lecturer_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 185,
+            "statement": "CREATE INDEX idx_schedules_lecturer_id ON public.schedules USING btree (lecturer_id)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_schedules_semester_id",
+          "columns": [
+            "semester_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 184,
+            "statement": "CREATE INDEX idx_schedules_semester_id ON public.schedules USING btree (semester_id)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_schedules_room_slot",
+          "columns": [
+            "semester_id",
+            "classroom_id",
+            "day_of_week",
+            "starts_at"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": "chk_schedules_day_of_week",
+          "expression": "day_of_week BETWEEN 1 AND 7",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "chk_schedules_time_range",
+          "expression": "ends_at > starts_at",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 148,
+            "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+            "explicit": true
+          }
+        }
+      ],
+      "schema": "public",
+      "comment": "Weekly class schedules; composite FK to courses",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 148,
+        "statement": "CREATE TABLE public.schedules ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, department_id integer NOT NULL, course_code character varying(20) NOT NULL, ",
+        "explicit": true
+      }
+    },
+    {
+      "name": "semesters",
+      "qualified_name": "public.semesters",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        },
+        {
+          "name": "academic_year",
+          "data_type": "VARCHAR(9)",
+          "nullable": false,
+          "ordinal": 1,
+          "length": 9,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        },
+        {
+          "name": "term",
+          "data_type": "VARCHAR(20)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 20,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        },
+        {
+          "name": "starts_on",
+          "data_type": "DATE",
+          "nullable": false,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        },
+        {
+          "name": "ends_on",
+          "data_type": "DATE",
+          "nullable": false,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_current",
+          "data_type": "BOOLEAN",
+          "nullable": false,
+          "ordinal": 5,
+          "default": "FALSE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [
+        {
+          "name": "uq_semesters_year_term",
+          "columns": [
+            "academic_year",
+            "term"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": "chk_semesters_dates",
+          "expression": "ends_on > starts_on",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        },
+        {
+          "name": "chk_semesters_term",
+          "expression": "term IN ('odd', 'even', 'short')",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 120,
+            "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+            "explicit": true
+          }
+        }
+      ],
+      "schema": "public",
+      "comment": "Academic semesters / terms",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 120,
+        "statement": "CREATE TABLE public.semesters ( id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, academic_year character varying(9) NOT NULL, term character varying(20) NOT",
+        "explicit": true
+      }
+    },
+    {
+      "name": "students",
+      "qualified_name": "public.students",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "BIGINT",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "student_number",
+          "data_type": "VARCHAR(30)",
+          "nullable": false,
+          "ordinal": 1,
+          "length": 30,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "fullName",
+          "data_type": "VARCHAR(200)",
+          "nullable": false,
+          "ordinal": 2,
+          "length": 200,
+          "comment": "Quoted camelCase identifier to test identifier handling",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "email",
+          "data_type": "VARCHAR(255)",
+          "nullable": false,
+          "ordinal": 3,
+          "length": 255,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "program_id",
+          "data_type": "INT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "enrollment_year",
+          "data_type": "INT",
+          "nullable": false,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "status",
+          "data_type": "VARCHAR(30)",
+          "nullable": false,
+          "ordinal": 6,
+          "length": 30,
+          "default": "'active'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "date_of_birth",
+          "data_type": "DATE",
+          "nullable": true,
+          "ordinal": 7,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TIMESTAMPTZ",
+          "nullable": false,
+          "ordinal": 8,
+          "default": "CURRENT_TIMESTAMP",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_students_program",
+          "columns": [
+            "program_id"
+          ],
+          "ref_table": "academic_programs",
+          "ref_columns": [
+            "id"
+          ],
+          "ref_schema": "public",
+          "on_delete": "SET NULL",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_students_enrollment_year",
+          "columns": [
+            "enrollment_year"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 76,
+            "statement": "CREATE INDEX idx_students_enrollment_year ON public.students USING btree (enrollment_year)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_students_program_id",
+          "columns": [
+            "program_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 74,
+            "statement": "CREATE INDEX idx_students_program_id ON public.students USING btree (program_id)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_students_email",
+          "columns": [
+            "email"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "uq_students_student_number",
+          "columns": [
+            "student_number"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": "chk_students_enrollment_year",
+          "expression": "enrollment_year BETWEEN 1950 AND 2100",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        },
+        {
+          "name": "chk_students_status",
+          "expression": "status IN ('active', 'leave', 'graduated', 'dropped')",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "postgres",
+            "line": 51,
+            "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+            "explicit": true
+          }
+        }
+      ],
+      "schema": "public",
+      "comment": "Enrolled students (fictional data only)",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 51,
+        "statement": "CREATE TABLE public.students ( id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, student_number character varying(30) NOT NULL, \"fullName\" character varying(2",
+        "explicit": true
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "course_enrollment_totals",
+      "qualified_name": "public.course_enrollment_totals",
+      "columns": [
+        "department_id",
+        "course_code",
+        "course_title",
+        "credits",
+        "semester_id",
+        "enrolled_students"
+      ],
+      "schema": "public",
+      "definition": "SELECT c.department_id, c.code AS course_code, c.title AS course_title, c.credits, e.semester_id, COUNT(e.student_id) AS enrolled_students FROM public.courses AS c LEFT JOIN public.enrollments AS e ON e.department_id = c.department_id AND e.course_code = c.code GROUP BY c.department_id, c.code, c.title, c.credits, e.semester_id",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 220,
+        "statement": "CREATE OR REPLACE VIEW public.course_enrollment_totals AS SELECT c.department_id, c.code AS course_code, c.title AS course_title, c.credits, e.semester_id, coun",
+        "explicit": true
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "info",
+      "code": "unsupported-comment",
+      "message": "COMMENT ON VIEW recorded as diagnostic only",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "postgres",
+        "line": 235,
+        "statement": "COMMENT ON VIEW public.course_enrollment_totals IS 'Enrollment totals per course and semester'",
+        "explicit": true
+      }
+    },
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 1 SELECT statement(s); data statements are never executed during static reconstruction"
+    },
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 9 SET statement(s); data statements are never executed during static reconstruction"
+    }
+  ],
+  "relationships": [
+    {
+      "source_table": "public.academic_programs",
+      "source_columns": [
+        "department_id"
+      ],
+      "target_table": "public.departments",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_academic_programs_department"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_academic_programs_department",
+      "nullable": false
+    },
+    {
+      "source_table": "public.courses",
+      "source_columns": [
+        "department_id"
+      ],
+      "target_table": "public.departments",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_courses_department"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_courses_department",
+      "nullable": false
+    },
+    {
+      "source_table": "public.enrollments",
+      "source_columns": [
+        "department_id",
+        "course_code"
+      ],
+      "target_table": "public.courses",
+      "target_columns": [
+        "department_id",
+        "code"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_enrollments_course"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_enrollments_course",
+      "nullable": false
+    },
+    {
+      "source_table": "public.enrollments",
+      "source_columns": [
+        "semester_id"
+      ],
+      "target_table": "public.semesters",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_enrollments_semester"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_enrollments_semester",
+      "nullable": false
+    },
+    {
+      "source_table": "public.enrollments",
+      "source_columns": [
+        "student_id"
+      ],
+      "target_table": "public.students",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_enrollments_student"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_enrollments_student",
+      "nullable": false
+    },
+    {
+      "source_table": "public.lecturers",
+      "source_columns": [
+        "department_id"
+      ],
+      "target_table": "public.departments",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_lecturers_department"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_lecturers_department",
+      "nullable": false
+    },
+    {
+      "source_table": "public.schedules",
+      "source_columns": [
+        "classroom_id"
+      ],
+      "target_table": "public.classrooms",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_schedules_classroom"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_schedules_classroom",
+      "nullable": true
+    },
+    {
+      "source_table": "public.schedules",
+      "source_columns": [
+        "department_id",
+        "course_code"
+      ],
+      "target_table": "public.courses",
+      "target_columns": [
+        "department_id",
+        "code"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_schedules_course"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_schedules_course",
+      "nullable": false
+    },
+    {
+      "source_table": "public.schedules",
+      "source_columns": [
+        "lecturer_id"
+      ],
+      "target_table": "public.lecturers",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_schedules_lecturer"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_schedules_lecturer",
+      "nullable": true
+    },
+    {
+      "source_table": "public.schedules",
+      "source_columns": [
+        "semester_id"
+      ],
+      "target_table": "public.semesters",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_schedules_semester"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_schedules_semester",
+      "nullable": false
+    },
+    {
+      "source_table": "public.students",
+      "source_columns": [
+        "program_id"
+      ],
+      "target_table": "public.academic_programs",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key fk_students_program"
+      ],
+      "verified_by_human": false,
+      "constraint_name": "fk_students_program",
+      "nullable": true
+    }
+  ]
+}

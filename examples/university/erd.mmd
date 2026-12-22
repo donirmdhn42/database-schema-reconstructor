@@ -1,0 +1,93 @@
+erDiagram
+    public_academic_programs {
+        INT id PK
+        INT department_id FK,UK
+        VARCHAR_30 code UK
+        VARCHAR_200 name
+        VARCHAR_30 degree_level "diploma | bachelor | master | doctorate"
+        INT total_credits_required
+        BOOLEAN is_active
+    }
+    public_classrooms {
+        INT id PK
+        VARCHAR_100 building UK
+        VARCHAR_30 room_number UK
+        INT capacity
+        BOOLEAN has_projector
+    }
+    public_courses {
+        INT department_id PK,FK
+        VARCHAR_20 code PK "Course code within department, e.g. CS101"
+        VARCHAR_255 title
+        INT credits "Credit hours; must be > 0"
+        TEXT description
+        BOOLEAN is_elective
+    }
+    public_departments {
+        INT id PK
+        VARCHAR_20 code UK "Short department code, e.g. CS, MATH"
+        VARCHAR_150 name
+        VARCHAR_150 faculty
+        TIMESTAMPTZ created_at
+    }
+    public_enrollments {
+        BIGINT student_id PK,FK
+        INT department_id PK,FK
+        VARCHAR_20 course_code PK,FK
+        INT semester_id PK,FK
+        TIMESTAMPTZ enrolled_at
+        VARCHAR_5 grade "Letter grade, e.g. A, B+, NULL until graded"
+        DECIMAL_3__2 grade_points
+        VARCHAR_30 status
+    }
+    public_lecturers {
+        INT id PK
+        INT department_id FK
+        VARCHAR_30 lecturer_number UK
+        VARCHAR_200 full_name
+        VARCHAR_255 email UK
+        VARCHAR_50 academic_title
+        BOOLEAN is_active
+    }
+    public_schedules {
+        BIGINT id PK
+        INT department_id FK
+        VARCHAR_20 course_code FK "Part of composite FK to courses.code"
+        INT semester_id FK,UK
+        INT lecturer_id FK
+        INT classroom_id FK,UK
+        SMALLINT day_of_week UK
+        TIME starts_at UK
+        TIME ends_at
+        VARCHAR_20 group "Reserved word used as quoted identifier"
+    }
+    public_semesters {
+        INT id PK
+        VARCHAR_9 academic_year UK
+        VARCHAR_20 term UK
+        DATE starts_on
+        DATE ends_on
+        BOOLEAN is_current
+    }
+    public_students {
+        BIGINT id PK
+        VARCHAR_30 student_number UK
+        VARCHAR_200 fullName "Quoted camelCase identifier to test identifier handling"
+        VARCHAR_255 email UK
+        INT program_id FK
+        INT enrollment_year
+        VARCHAR_30 status
+        DATE date_of_birth
+        TIMESTAMPTZ created_at
+    }
+    public_departments ||--|{ public_academic_programs : "fk_academic_programs_department"
+    public_departments ||--|{ public_courses : "fk_courses_department"
+    public_courses ||--|{ public_enrollments : "fk_enrollments_course"
+    public_semesters ||--|{ public_enrollments : "fk_enrollments_semester"
+    public_students ||--|{ public_enrollments : "fk_enrollments_student"
+    public_departments ||--|{ public_lecturers : "fk_lecturers_department"
+    public_classrooms ||--o{ public_schedules : "fk_schedules_classroom"
+    public_courses ||--|{ public_schedules : "fk_schedules_course"
+    public_lecturers ||--o{ public_schedules : "fk_schedules_lecturer"
+    public_semesters ||--|{ public_schedules : "fk_schedules_semester"
+    public_academic_programs ||--o{ public_students : "fk_students_program"
