@@ -1,0 +1,1706 @@
+{
+  "name": null,
+  "dialect": "sqlite",
+  "source_files": [
+    "examples/inventory/schema.sql"
+  ],
+  "tables": [
+    {
+      "name": "inventory_balances",
+      "qualified_name": "inventory_balances",
+      "columns": [
+        {
+          "name": "warehouse_id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "product_id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "quantity_on_hand",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 2,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "quantity_reserved",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 3,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "updated_at",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "(DATETIME('now'))",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "warehouse_id",
+        "product_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": null,
+          "columns": [
+            "product_id"
+          ],
+          "ref_table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "columns": [
+            "warehouse_id"
+          ],
+          "ref_table": "warehouses",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_inventory_balances_product_id",
+          "columns": [
+            "product_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 100,
+            "statement": "CREATE INDEX idx_inventory_balances_product_id ON inventory_balances (product_id)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [
+        {
+          "name": null,
+          "expression": "quantity_on_hand >= 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "quantity_reserved <= quantity_on_hand",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "quantity_reserved >= 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 90,
+            "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+            "explicit": true
+          }
+        }
+      ],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "sqlite",
+        "line": 90,
+        "statement": "CREATE TABLE inventory_balances ( warehouse_id INTEGER NOT NULL REFERENCES warehouses (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER NOT NULL REFE",
+        "explicit": true
+      }
+    },
+    {
+      "name": "products",
+      "qualified_name": "products",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "sku",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "name",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "description",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "unit",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "'pcs'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "reorder_level",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 5,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "unit_cost_cents",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_active",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 7,
+          "default": "1",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 8,
+          "default": "(DATETIME('now'))",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": "updated_at",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 9,
+          "default": "(DATETIME('now'))",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_products_is_active",
+          "columns": [
+            "is_active"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 41,
+            "statement": "CREATE INDEX idx_products_is_active ON products (is_active)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_products_name",
+          "columns": [
+            "name"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 39,
+            "statement": "CREATE INDEX idx_products_name ON products (name)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": null,
+          "columns": [
+            "sku"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": null,
+          "expression": "is_active IN (0, 1)",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "reorder_level >= 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "unit_cost_cents >= 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 26,
+            "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+            "explicit": true
+          }
+        }
+      ],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "sqlite",
+        "line": 26,
+        "statement": "CREATE TABLE products ( id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, name TEXT NOT NULL, description TEXT, unit TEXT NOT NULL DEFAULT 'pcs', ",
+        "explicit": true
+      }
+    },
+    {
+      "name": "purchase_order_items",
+      "qualified_name": "purchase_order_items",
+      "columns": [
+        {
+          "name": "purchase_order_id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 0,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "product_id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "quantity_ordered",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "quantity_received",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 3,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        },
+        {
+          "name": "unit_price_cents",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "purchase_order_id",
+        "product_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": null,
+          "columns": [
+            "product_id"
+          ],
+          "ref_table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "columns": [
+            "purchase_order_id"
+          ],
+          "ref_table": "purchase_orders",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "CASCADE",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_purchase_order_items_product_id",
+          "columns": [
+            "product_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 69,
+            "statement": "CREATE INDEX idx_purchase_order_items_product_id ON purchase_order_items (product_id)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [
+        {
+          "name": null,
+          "expression": "quantity_ordered > 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "quantity_received <= quantity_ordered",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "quantity_received >= 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "unit_price_cents >= 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 59,
+            "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+            "explicit": true
+          }
+        }
+      ],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "sqlite",
+        "line": 59,
+        "statement": "CREATE TABLE purchase_order_items ( purchase_order_id INTEGER NOT NULL REFERENCES purchase_orders (id) ON DELETE CASCADE ON UPDATE CASCADE, product_id INTEGER N",
+        "explicit": true
+      }
+    },
+    {
+      "name": "purchase_orders",
+      "qualified_name": "purchase_orders",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": "po_number",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": "supplier_id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": "warehouse_id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": "status",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "'draft'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": "ordered_at",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 5,
+          "default": "(DATETIME('now'))",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": "expected_at",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 6,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": "total_cents",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 7,
+          "default": "0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": "notes",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 8,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": null,
+          "columns": [
+            "supplier_id"
+          ],
+          "ref_table": "suppliers",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "columns": [
+            "warehouse_id"
+          ],
+          "ref_table": "warehouses",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_purchase_orders_status",
+          "columns": [
+            "status"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 58,
+            "statement": "CREATE INDEX idx_purchase_orders_status ON purchase_orders (status)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_purchase_orders_supplier_id",
+          "columns": [
+            "supplier_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 55,
+            "statement": "CREATE INDEX idx_purchase_orders_supplier_id ON purchase_orders (supplier_id)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_purchase_orders_warehouse_id",
+          "columns": [
+            "warehouse_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 57,
+            "statement": "CREATE INDEX idx_purchase_orders_warehouse_id ON purchase_orders (warehouse_id)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": null,
+          "columns": [
+            "po_number"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": null,
+          "expression": "status IN ('draft', 'sent', 'partially_received', 'received', 'cancelled')",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "total_cents >= 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 42,
+            "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+            "explicit": true
+          }
+        }
+      ],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "sqlite",
+        "line": 42,
+        "statement": "CREATE TABLE purchase_orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, po_number TEXT NOT NULL UNIQUE, supplier_id INTEGER NOT NULL REFERENCES suppliers (id) ON D",
+        "explicit": true
+      }
+    },
+    {
+      "name": "stock_movements",
+      "qualified_name": "stock_movements",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "product_id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "warehouse_id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "movement_type",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "quantity_delta",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "reference_type",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "reference_id",
+          "data_type": "INTEGER",
+          "nullable": true,
+          "ordinal": 6,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "reason",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 7,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 8,
+          "default": "(DATETIME('now'))",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "name": null,
+          "columns": [
+            "product_id"
+          ],
+          "ref_table": "products",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "columns": [
+            "warehouse_id"
+          ],
+          "ref_table": "warehouses",
+          "ref_columns": [
+            "id"
+          ],
+          "on_delete": "RESTRICT",
+          "on_update": "CASCADE",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_stock_movements_created_at",
+          "columns": [
+            "created_at"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 88,
+            "statement": "CREATE INDEX idx_stock_movements_created_at ON stock_movements (created_at)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_stock_movements_product_warehouse",
+          "columns": [
+            "product_id",
+            "warehouse_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 86,
+            "statement": "CREATE INDEX idx_stock_movements_product_warehouse ON stock_movements (product_id, warehouse_id)",
+            "explicit": true
+          }
+        },
+        {
+          "name": "idx_stock_movements_reference",
+          "columns": [
+            "reference_type",
+            "reference_id"
+          ],
+          "unique": false,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 89,
+            "statement": "CREATE INDEX idx_stock_movements_reference ON stock_movements (reference_type, reference_id)",
+            "explicit": true
+          }
+        }
+      ],
+      "unique_constraints": [],
+      "check_constraints": [
+        {
+          "name": null,
+          "expression": "movement_type IN ('receipt', 'issue', 'transfer_in', 'transfer_out', 'adjustment', 'return')",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "expression": "quantity_delta <> 0",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 71,
+            "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+            "explicit": true
+          }
+        }
+      ],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "sqlite",
+        "line": 71,
+        "statement": "CREATE TABLE stock_movements ( id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, warehouse_id INTEGER NOT NULL, movement_type TEXT NOT NULL CHE",
+        "explicit": true
+      }
+    },
+    {
+      "name": "suppliers",
+      "qualified_name": "suppliers",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        },
+        {
+          "name": "code",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        },
+        {
+          "name": "name",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        },
+        {
+          "name": "contact_email",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        },
+        {
+          "name": "phone",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 4,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        },
+        {
+          "name": "address",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 5,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_active",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "1",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 7,
+          "default": "(DATETIME('now'))",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [
+        {
+          "name": null,
+          "columns": [
+            "code"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        },
+        {
+          "name": null,
+          "columns": [
+            "contact_email"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": null,
+          "expression": "is_active IN (0, 1)",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 15,
+            "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+            "explicit": true
+          }
+        }
+      ],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "sqlite",
+        "line": 15,
+        "statement": "CREATE TABLE suppliers ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, contact_email TEXT UNIQUE, phone TEXT, address TEX",
+        "explicit": true
+      }
+    },
+    {
+      "name": "warehouses",
+      "qualified_name": "warehouses",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 0,
+          "auto_increment": true,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        },
+        {
+          "name": "code",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 1,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        },
+        {
+          "name": "name",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 2,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        },
+        {
+          "name": "address",
+          "data_type": "TEXT",
+          "nullable": true,
+          "ordinal": 3,
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        },
+        {
+          "name": "city",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 4,
+          "default": "'Purwakarta'",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        },
+        {
+          "name": "is_active",
+          "data_type": "INTEGER",
+          "nullable": false,
+          "ordinal": 5,
+          "default": "1",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        },
+        {
+          "name": "created_at",
+          "data_type": "TEXT",
+          "nullable": false,
+          "ordinal": 6,
+          "default": "(DATETIME('now'))",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [],
+      "unique_constraints": [
+        {
+          "name": null,
+          "columns": [
+            "code"
+          ],
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        }
+      ],
+      "check_constraints": [
+        {
+          "name": null,
+          "expression": "is_active IN (0, 1)",
+          "source": {
+            "file": "schema.sql",
+            "source_type": "sql",
+            "dialect": "sqlite",
+            "line": 5,
+            "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+            "explicit": true
+          }
+        }
+      ],
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "sqlite",
+        "line": 5,
+        "statement": "CREATE TABLE warehouses ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, address TEXT, city TEXT NOT NULL DEFAULT 'Purwaka",
+        "explicit": true
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "low_stock_products",
+      "qualified_name": "low_stock_products",
+      "columns": [
+        "warehouse_code",
+        "warehouse_name",
+        "sku",
+        "product_name",
+        "quantity_on_hand",
+        "quantity_reserved",
+        "quantity_available",
+        "reorder_level"
+      ],
+      "definition": "SELECT w.code AS warehouse_code, w.name AS warehouse_name, p.sku, p.name AS product_name, b.quantity_on_hand, b.quantity_reserved, (b.quantity_on_hand - b.quantity_reserved) AS quantity_available, p.reorder_level FROM inventory_balances AS b JOIN warehouses AS w ON w.id = b.warehouse_id JOIN products AS p ON p.id = b.product_id WHERE (b.quantity_on_hand - b.quantity_reserved) <= p.reorder_level AND p.is_active = 1",
+      "source": {
+        "file": "schema.sql",
+        "source_type": "sql",
+        "dialect": "sqlite",
+        "line": 102,
+        "statement": "CREATE VIEW low_stock_products AS SELECT w.code AS warehouse_code, w.name AS warehouse_name, p.sku, p.name AS product_name, b.quantity_on_hand, b.quantity_reser",
+        "explicit": true
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 1 BEGIN statement(s); data statements are never executed during static reconstruction"
+    },
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 1 COMMIT statement(s); data statements are never executed during static reconstruction"
+    },
+    {
+      "severity": "info",
+      "code": "skipped-statement",
+      "message": "skipped 2 PRAGMA statement(s); data statements are never executed during static reconstruction"
+    }
+  ],
+  "relationships": [
+    {
+      "source_table": "inventory_balances",
+      "source_columns": [
+        "product_id"
+      ],
+      "target_table": "products",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key"
+      ],
+      "verified_by_human": false,
+      "nullable": false
+    },
+    {
+      "source_table": "inventory_balances",
+      "source_columns": [
+        "warehouse_id"
+      ],
+      "target_table": "warehouses",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key"
+      ],
+      "verified_by_human": false,
+      "nullable": false
+    },
+    {
+      "source_table": "purchase_order_items",
+      "source_columns": [
+        "product_id"
+      ],
+      "target_table": "products",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key"
+      ],
+      "verified_by_human": false,
+      "nullable": false
+    },
+    {
+      "source_table": "purchase_order_items",
+      "source_columns": [
+        "purchase_order_id"
+      ],
+      "target_table": "purchase_orders",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key"
+      ],
+      "verified_by_human": false,
+      "nullable": false
+    },
+    {
+      "source_table": "purchase_orders",
+      "source_columns": [
+        "supplier_id"
+      ],
+      "target_table": "suppliers",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key"
+      ],
+      "verified_by_human": false,
+      "nullable": false
+    },
+    {
+      "source_table": "purchase_orders",
+      "source_columns": [
+        "warehouse_id"
+      ],
+      "target_table": "warehouses",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key"
+      ],
+      "verified_by_human": false,
+      "nullable": false
+    },
+    {
+      "source_table": "stock_movements",
+      "source_columns": [
+        "product_id"
+      ],
+      "target_table": "products",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key"
+      ],
+      "verified_by_human": false,
+      "nullable": false
+    },
+    {
+      "source_table": "stock_movements",
+      "source_columns": [
+        "warehouse_id"
+      ],
+      "target_table": "warehouses",
+      "target_columns": [
+        "id"
+      ],
+      "classification": "explicit",
+      "cardinality": "one-to-many",
+      "self_referencing": false,
+      "evidence": [
+        "declared foreign key"
+      ],
+      "verified_by_human": false,
+      "nullable": false
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+erDiagram
+    inventory_balances {
+        INTEGER warehouse_id PK,FK
+        INTEGER product_id PK,FK
+        INTEGER quantity_on_hand
+        INTEGER quantity_reserved
+        TEXT updated_at
+    }
+    products {
+        INTEGER id PK
+        TEXT sku UK
+        TEXT name
+        TEXT description
+        TEXT unit
+        INTEGER reorder_level
+        INTEGER unit_cost_cents
+        INTEGER is_active
+        TEXT created_at
+        TEXT updated_at
+    }
+    purchase_order_items {
+        INTEGER purchase_order_id PK,FK
+        INTEGER product_id PK,FK
+        INTEGER quantity_ordered
+        INTEGER quantity_received
+        INTEGER unit_price_cents
+    }
+    purchase_orders {
+        INTEGER id PK
+        TEXT po_number UK
+        INTEGER supplier_id FK
+        INTEGER warehouse_id FK
+        TEXT status
+        TEXT ordered_at
+        TEXT expected_at
+        INTEGER total_cents
+        TEXT notes
+    }
+    stock_movements {
+        INTEGER id PK
+        INTEGER product_id FK
+        INTEGER warehouse_id FK
+        TEXT movement_type
+        INTEGER quantity_delta
+        TEXT reference_type
+        INTEGER reference_id
+        TEXT reason
+        TEXT created_at
+    }
+    suppliers {
+        INTEGER id PK
+        TEXT code UK
+        TEXT name
+        TEXT contact_email UK
+        TEXT phone
+        TEXT address
+        INTEGER is_active
+        TEXT created_at
+    }
+    warehouses {
+        INTEGER id PK
+        TEXT code UK
+        TEXT name
+        TEXT address
+        TEXT city
+        INTEGER is_active
+        TEXT created_at
+    }
+    products ||--|{ inventory_balances : "references"
+    warehouses ||--|{ inventory_balances : "references"
+    products ||--|{ purchase_order_items : "references"
+    purchase_orders ||--|{ purchase_order_items : "references"
+    suppliers ||--|{ purchase_orders : "references"
+    warehouses ||--|{ purchase_orders : "references"
+    products ||--|{ stock_movements : "references"
+    warehouses ||--|{ stock_movements : "references"
